@@ -1,0 +1,23 @@
+:host { display: block; }
+.new-document-page { width: min(100%, 620px); margin-inline: auto; }
+.back-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--c-title); font-weight: 600; text-decoration: none; }
+h1 { margin: 8px 0 20px; color: var(--c-title); font: 800 28px/1.2 var(--font-title); }
+.form-error { padding: 10px 12px; border-radius: 10px; background: #fee4e2; color: #b42318; font-weight: 600; }
+form { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-card); box-shadow: var(--shadow-sm); }
+.field { display: grid; gap: 7px; }
+.field > label:first-child { color: var(--c-title); font-weight: 600; }
+.field > label:first-child span { color: #b42318; }
+select, input[type="number"] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-bg); color: var(--c-text); font: 16px var(--font-text); }
+.file-picker { display: inline-flex; width: fit-content; min-height: 48px; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-bg); color: var(--c-title); font-weight: 600; cursor: pointer; }
+.file-picker:hover { background: var(--c-bg-alt); }
+.native-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+.native-file-input:focus-visible + .file-picker { outline: 3px solid var(--c-primary); outline-offset: 3px; }
+.file-info { margin: 0; overflow-wrap: anywhere; font-size: 14px; }
+.field-error { margin: 0; color: #b42318; font-size: 14px; font-weight: 600; }
+.summary { margin: 0; padding: 12px; border-radius: 10px; background: var(--c-bg-alt); color: var(--c-title); }
+.progress-block { display: grid; gap: 8px; color: var(--c-title); font-weight: 600; }
+progress { width: 100%; height: 12px; accent-color: var(--c-primary); }
+.submit, .cancel { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 8px; }
+select:focus-visible, input:focus-visible, button:focus-visible, .file-picker:focus-visible, .back-link:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+@media (max-width: 480px) { form { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

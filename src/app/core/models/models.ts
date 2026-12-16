@@ -1,4 +1,7 @@
-export type IconName = string;
+export type IconName =
+  | 'book' | 'cap' | 'calc' | 'pen' | 'flask' | 'globe' | 'map' | 'leaf'
+  | 'download' | 'search' | 'menu' | 'close' | 'plus' | 'eye' | 'eyeOff'
+  | 'upload' | 'trash' | 'logout' | 'check' | 'lock';
 
 export interface Exam {
   id: string;
@@ -43,7 +46,7 @@ export interface SubjectEntry {
 
 export interface Step {
   title: string;
-  icon: string;
+  icon: IconName;
 }
 
 export type CatalogState = 'loading' | 'success' | 'error' | 'empty';

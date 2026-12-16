@@ -1,0 +1,35 @@
+@if (!isDemo) {
+  <section class="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">Connexion administrateur</h1>
+    <p>Accès réservé à l’administration de KOMANNEX.</p>
+    @if (auth.state() === 'inconnu') {
+      <p class="session-check" role="status">Vérification de la session…</p>
+    }
+    <form (submit)="submit($event)">
+      <label for="username">Nom d’utilisateur</label>
+      <input id="username" name="username" type="text" autocomplete="username" required
+        [value]="username()" (input)="onTextInput($event, 'username')"
+        [disabled]="submitting() || auth.state() === 'inconnu'">
+      <label for="password">Mot de passe</label>
+      <div class="password-field">
+        <input id="password" name="password" [type]="visiblePassword() ? 'text' : 'password'"
+          autocomplete="current-password" required [value]="password()"
+          (input)="onTextInput($event, 'password')"
+          [disabled]="submitting() || auth.state() === 'inconnu'"
+          [attr.aria-describedby]="errorMessage() ? 'login-error' : null">
+        <button type="button" class="toggle-password" (click)="visiblePassword.set(!visiblePassword())"
+          [attr.aria-label]="visiblePassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+          [disabled]="submitting() || auth.state() === 'inconnu'">
+          <kx-icon [name]="visiblePassword() ? 'eyeOff' : 'eye'" />
+        </button>
+      </div>
+      @if (errorMessage()) {
+        <p id="login-error" class="error" role="alert">{{ errorMessage() }}</p>
+      }
+      <button kxButton type="submit" class="submit"
+        [disabled]="submitting() || auth.state() === 'inconnu' || !username().trim() || !password()">
+        {{ submitting() ? 'Connexion…' : 'Se connecter' }}
+      </button>
+    </form>
+  </section>
+}

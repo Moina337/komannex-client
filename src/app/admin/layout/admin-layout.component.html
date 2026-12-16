@@ -1,0 +1,28 @@
+<div class="admin-shell">
+  @if (!isDemo) {
+    <header class="admin-header">
+      <a class="brand" routerLink="/admin" aria-label="Administration KOMANNEX">Administration</a>
+      <span class="user">{{ auth.username() || 'Administrateur' }}</span>
+      <nav aria-label="Actions d’administration">
+        <a class="site-link" routerLink="/">Voir le site</a>
+        @if (auth.state() === 'connecté') {
+          <button type="button" class="logout" (click)="logout()">
+            <kx-icon name="logout" />
+            <span class="logout-label">Déconnexion</span>
+          </button>
+        }
+      </nav>
+    </header>
+    @if (notice.message()) {
+      <div class="notice" role="status" aria-live="polite">
+        <span>{{ notice.message() }}</span>
+        <button type="button" class="dismiss" (click)="clearNotice()" aria-label="Fermer le message">×</button>
+      </div>
+    }
+    <main class="admin-main">
+      <router-outlet />
+    </main>
+  } @else {
+    <main class="admin-main demo" role="status">Administration indisponible en mode démonstration</main>
+  }
+</div>

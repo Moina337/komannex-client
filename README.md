@@ -12,6 +12,20 @@ npm start
 npm run build
 ```
 
+Le serveur Angular de développement relaie `/api` vers `http://localhost:8080` via `proxy.conf.json`. L’API doit donc
+être lancée sur le port 8080. En production, configurez le serveur web pour servir l’API sous la même origine et le
+même préfixe `/api` que le site ; l’application utilise des URL relatives dans les deux environnements.
+
+## Administration
+
+L’interface d’administration est accessible à `/admin/login` et est réservée à l’administrateur configuré par
+l’API. Une fois connecté, `/admin` permet de gérer les documents et `/admin/documents/nouveau` d’ajouter un sujet.
+La session est portée par les cookies HttpOnly de l’API ; aucun jeton ni mot de passe n’est conservé dans le stockage
+du navigateur. En mode démonstration (`useMockData: true`), l’administration est désactivée.
+
+Le code d’administration est chargé à la demande. Pour un déploiement, conservez le backend et le frontend sur la
+même origine afin que les cookies de session et la protection CSRF fonctionnent correctement.
+
 ## Architecture
 
 - `src/app/core/models/` : contrat générique `Exam`, `Track`, `Subject` et `PdfDocument`.
@@ -21,12 +35,14 @@ npm run build
 - `src/app/core/config/search-aliases.ts` : alias modifiables pour la recherche locale.
 - `src/app/shared/ui/` : composants réutilisables, dont `Breadcrumb`, `FilterChips` et `StateView`.
 - `src/app/features/` : accueil, recherche et page générique de navigation hiérarchique.
+- `src/app/admin/` : interface d’administration chargée en lazy loading, authentification, liste et création.
+- `src/app/layouts/` : mises en page publique et administration.
 
 ## Données locales ou API
 
 L’API est utilisée par défaut. Pour activer les données de démonstration en développement, passer `useMockData` à `true` dans `src/environments/environment.development.ts`. L’avis sur les exemples s’active automatiquement avec ce réglage. Ajouter ou modifier les documents locaux dans `src/app/core/data/mock-data.ts`.
 
-Les URL de l’API sont définies par environnement : `http://localhost:8080/api` en développement et `https://api.example.com/api` comme placeholder de production. Remplacer le placeholder dans `src/environments/environment.ts` avant le déploiement. Le repository appelle `GET {apiBaseUrl}/documents`.
+L’API publique appelle `GET {apiBaseUrl}/documents`, où `apiBaseUrl` vaut `/api` en développement et en production.
 
 ### Contrat JSON attendu
 

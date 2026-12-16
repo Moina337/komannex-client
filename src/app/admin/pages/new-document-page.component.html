@@ -1,0 +1,103 @@
+<section class="new-document-page" aria-labelledby="new-document-title">
+  <a class="back-link" routerLink="/admin">← Retour aux documents</a>
+  <h1 id="new-document-title">Ajouter un sujet</h1>
+
+  @if (formError()) { <p class="form-error" role="alert">{{ formError() }}</p> }
+
+  <kx-state-view [state]="referenceState()" [errorMessage]="formError() || 'Impossible de charger les examens et matières.'"
+    emptyMessage="Aucun examen ou aucune matière active n’est disponible."
+    (retry)="loadReference()">
+    @if (referenceState() === 'success') {
+      <form novalidate (submit)="submit($event)">
+        <div class="field">
+          <label for="exam">Examen <span aria-hidden="true">*</span></label>
+          <select id="exam" required [value]="examSlug()" (change)="selectExam($event)"
+            [attr.aria-describedby]="fieldError('exam') ? 'exam-error' : null" [disabled]="uploading()">
+            <option value="">Choisir un examen</option>
+            @for (exam of reference()!.exams; track exam.slug) {
+              <option [value]="exam.slug">{{ exam.name }}</option>
+            }
+          </select>
+          @if (fieldError('exam')) { <p class="field-error" id="exam-error">{{ fieldError('exam') }}</p> }
+        </div>
+
+        @if (selectedExam()?.usesTracks) {
+          <div class="field">
+            <label for="track">Série <span aria-hidden="true">*</span></label>
+            <select id="track" required [value]="trackSlug()" (change)="selectTrack($event)"
+              [attr.aria-describedby]="fieldError('track') ? 'track-error' : null" [disabled]="uploading()">
+              <option value="">Choisir une série</option>
+              @for (track of selectedExam()!.tracks; track track.slug) {
+                <option [value]="track.slug">{{ track.name }}</option>
+              }
+            </select>
+            @if (fieldError('track')) { <p class="field-error" id="track-error">{{ fieldError('track') }}</p> }
+          </div>
+        }
+
+        <div class="field">
+          <label for="subject">Matière <span aria-hidden="true">*</span></label>
+          <select id="subject" required [value]="subjectSlug()" (change)="selectSubject($event)"
+            [attr.aria-describedby]="fieldError('subject') ? 'subject-error' : null" [disabled]="uploading()">
+            <option value="">Choisir une matière</option>
+            @for (subject of reference()!.subjects; track subject.slug) {
+              <option [value]="subject.slug">{{ subject.name }}</option>
+            }
+          </select>
+          @if (fieldError('subject')) { <p class="field-error" id="subject-error">{{ fieldError('subject') }}</p> }
+        </div>
+
+        <div class="field">
+          <label for="year">Année <span aria-hidden="true">*</span></label>
+          <input id="year" type="number" min="1960" max="2100" step="1" required [value]="year()"
+            (input)="setYear($event)" (focus)="onYearFocus($event)"
+            [attr.aria-describedby]="fieldError('year') ? 'year-error' : null" [disabled]="uploading()">
+          @if (fieldError('year')) { <p class="field-error" id="year-error">{{ fieldError('year') }}</p> }
+        </div>
+
+        <div class="field">
+          <label for="session">Session</label>
+          <select id="session" [value]="session()" (change)="setSession($event)" [disabled]="uploading()">
+            <option value="NORMALE">Normale</option>
+            <option value="RATTRAPAGE">Rattrapage</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pdf">Fichier PDF <span aria-hidden="true">*</span></label>
+          <input id="pdf" class="native-file-input" type="file" accept="application/pdf"
+            (change)="selectFile($event)" [disabled]="uploading()"
+            [attr.aria-describedby]="(fileError() || fieldError('file')) ? 'file-error' : null">
+          <label class="file-picker" for="pdf">
+            <kx-icon name="upload" />
+            <span>{{ file() ? 'Choisir un autre fichier' : 'Choisir un fichier PDF' }}</span>
+          </label>
+          @if (file()) {
+            <p class="file-info">{{ file()?.name }} · {{ file()?.size | fileSize }}</p>
+          }
+          @if (fileError() || fieldError('file')) {
+            <p class="field-error" id="file-error">{{ fileError() || fieldError('file') }}</p>
+          }
+        </div>
+
+        @if (summary()) {
+          <p class="summary"><strong>Résumé :</strong> {{ summary() }}</p>
+        }
+
+        @if (uploading()) {
+          <div class="progress-block">
+            <label for="upload-progress">Envoi du fichier : {{ progress() }} %</label>
+            <progress id="upload-progress" max="100" [attr.value]="progress() > 0 ? progress() : null">
+              {{ progress() }} %
+            </progress>
+          </div>
+          <button kxButton type="button" variant="secondary" class="cancel" (click)="cancelUpload()">Annuler l’envoi</button>
+        } @else {
+          <button kxButton type="submit" class="submit">
+            <kx-icon name="plus" /> Créer le brouillon
+          </button>
+        }
+      </form>
+    }
+  </kx-state-view>
+</section>

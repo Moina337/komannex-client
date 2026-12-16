@@ -42,7 +42,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": { "buildTarget": "komannex:build:production" },
-            "development": { "buildTarget": "komannex:build:development" }
+            "development": {
+              "buildTarget": "komannex:build:development",
+              "proxyConfig": "proxy.conf.json"
+            }
           },
           "defaultConfiguration": "development"
         }

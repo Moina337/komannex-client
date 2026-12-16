@@ -1,7 +1,7 @@
 const useMockData = false;
 
 export const environment = {
-  apiBaseUrl: 'http://localhost:8080/api',
+  apiBaseUrl: '/api',
   useMockData,
   showSampleNotice: useMockData,
 };

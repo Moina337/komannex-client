@@ -1,0 +1,123 @@
+<section class="documents-page" aria-labelledby="documents-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Espace d’administration</p>
+      <h1 id="documents-title">Documents</h1>
+    </div>
+    <a kxButton class="add-desktop" routerLink="/admin/documents/nouveau">
+      <kx-icon name="plus" /> Ajouter un sujet
+    </a>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrer les documents">
+    <button type="button" class="chip" [class.active]="filter() === 'all'" [attr.aria-pressed]="filter() === 'all'" (click)="setFilter('all')">Tous</button>
+    <button type="button" class="chip" [class.active]="filter() === 'draft'" [attr.aria-pressed]="filter() === 'draft'" (click)="setFilter('draft')">Brouillons</button>
+    <button type="button" class="chip" [class.active]="filter() === 'published'" [attr.aria-pressed]="filter() === 'published'" (click)="setFilter('published')">Publiés</button>
+  </div>
+
+  <label class="search-label" for="document-search">Rechercher un sujet</label>
+  <input id="document-search" class="search" type="search" placeholder="Matière, examen, série, année…"
+    [value]="query()" (input)="onSearch($event)">
+
+  <div class="live-messages" aria-live="polite" aria-atomic="true">
+    @if (successMessage()) { <p class="success" role="status">{{ successMessage() }}</p> }
+    @if (errorMessage()) { <p class="error" role="alert">{{ errorMessage() }}</p> }
+  </div>
+
+  <kx-state-view [state]="state()" [errorMessage]="errorMessage()" emptyMessage="Aucun document ne correspond à ces filtres."
+    (retry)="loadDocuments()">
+    @if (state() === 'success') {
+      @if (visibleDocuments().length) {
+        <div class="mobile-list">
+          @for (document of visibleDocuments(); track document.id) {
+            <article class="document-card" [class.highlighted]="highlightedId() === document.id">
+              <div class="card-title">
+                <h2>{{ document.subject.name }}</h2>
+                <kx-badge [tone]="document.published ? 'green' : 'navy'">{{ document.published ? 'Publié' : 'Brouillon' }}</kx-badge>
+              </div>
+              <p class="classification">
+                {{ document.exam.name }}@if (document.track) { · {{ document.track.name }} }
+              </p>
+              <dl class="metadata">
+                <div><dt>Année</dt><dd>{{ document.year }}</dd></div>
+                <div><dt>Session</dt><dd>{{ document.session === 'NORMALE' ? 'Normale' : 'Rattrapage' }}</dd></div>
+                <div><dt>Taille</dt><dd>{{ document.sizeBytes | fileSize }}</dd></div>
+                <div><dt>Ajouté le</dt><dd>{{ document.createdAt | date:'dd/MM/yyyy' }}</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="action-link" [href]="document.previewPath" target="_blank" rel="noopener">
+                  <kx-icon name="eye" /> Aperçu
+                </a>
+                @if (document.published && document.fileUrl) {
+                  <a class="action-link" [href]="document.fileUrl" target="_blank" rel="noopener">Voir sur le site</a>
+                }
+                @if (document.published) {
+                  <button type="button" class="action-link" [disabled]="busyId() !== null" (click)="startUnpublish(document)">Dépublier</button>
+                } @else {
+                  <button type="button" class="action-link" [disabled]="busyId() !== null" (click)="startPublish(document)">Publier</button>
+                  <button type="button" class="action-link delete" [disabled]="busyId() !== null" (click)="startDelete(document)">
+                    <kx-icon name="trash" /> Supprimer
+                  </button>
+                }
+                <label class="action-link file-action" [class.disabled]="busyId() !== null">
+                  <kx-icon name="upload" /> Remplacer le PDF
+                  <input type="file" accept="application/pdf" [disabled]="busyId() !== null"
+                    (change)="onReplacementSelected($event, document)" [attr.aria-label]="'Remplacer le PDF de ' + document.subject.name">
+                </label>
+              </div>
+            </article>
+          }
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Matière</th><th>Examen / série</th><th>Année</th><th>Session</th><th>État</th><th>Taille</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              @for (document of visibleDocuments(); track document.id) {
+                <tr [class.highlighted]="highlightedId() === document.id">
+                  <td class="subject">{{ document.subject.name }}</td>
+                  <td>{{ document.exam.name }}@if (document.track) { · {{ document.track.name }} }</td>
+                  <td>{{ document.year }}</td>
+                  <td>{{ document.session === 'NORMALE' ? 'Normale' : 'Rattrapage' }}</td>
+                  <td><kx-badge [tone]="document.published ? 'green' : 'navy'">{{ document.published ? 'Publié' : 'Brouillon' }}</kx-badge></td>
+                  <td>{{ document.sizeBytes | fileSize }}</td>
+                  <td>{{ document.createdAt | date:'dd/MM/yyyy' }}</td>
+                  <td>
+                    <div class="table-actions">
+                      <a class="action-link" [href]="document.previewPath" target="_blank" rel="noopener">Aperçu</a>
+                      @if (document.published && document.fileUrl) {
+                        <a class="action-link" [href]="document.fileUrl" target="_blank" rel="noopener">Voir sur le site</a>
+                      }
+                      @if (document.published) {
+                        <button type="button" class="action-link" [disabled]="busyId() !== null" (click)="startUnpublish(document)">Dépublier</button>
+                      } @else {
+                        <button type="button" class="action-link" [disabled]="busyId() !== null" (click)="startPublish(document)">Publier</button>
+                        <button type="button" class="action-link delete" [disabled]="busyId() !== null" (click)="startDelete(document)">Supprimer</button>
+                      }
+                      <label class="action-link file-action" [class.disabled]="busyId() !== null">Remplacer
+                        <input type="file" accept="application/pdf" [disabled]="busyId() !== null"
+                          (change)="onReplacementSelected($event, document)" [attr.aria-label]="'Remplacer le PDF de ' + document.subject.name">
+                      </label>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="filtered-empty">Aucun document ne correspond à votre recherche.</p>
+      }
+    }
+  </kx-state-view>
+
+  <a kxButton class="add-mobile" routerLink="/admin/documents/nouveau" aria-label="Ajouter un sujet">
+    <kx-icon name="plus" /> Ajouter un sujet
+  </a>
+
+  <kx-confirm-dialog [title]="confirmTitle()" [message]="confirmMessage()"
+    [confirmLabel]="pendingAction() === 'delete' ? 'Supprimer' : 'Remplacer le PDF'"
+    [destructive]="pendingAction() === 'delete'" (confirmed)="confirmAction()" />
+</section>
