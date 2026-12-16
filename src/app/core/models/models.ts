@@ -3,19 +3,22 @@ export type IconName = string;
 export interface Exam {
   id: string;
   name: string;
+  order: number;
   description?: string;
-  icon?: string;
+  icon?: IconName;
 }
 
 export interface Track {
   id: string;
   name: string;
+  order: number;
 }
 
 export interface Subject {
   id: string;
   name: string;
-  icon?: string;
+  order: number;
+  icon?: IconName;
 }
 
 export interface PdfDocument {
@@ -24,7 +27,10 @@ export interface PdfDocument {
   track?: Track;
   subject: Subject;
   year: number;
+  session: 'NORMALE' | 'RATTRAPAGE';
   fileUrl: string;
+  downloadUrl: string;
+  addedAt: string;
   sizeBytes?: number;
   isSample?: boolean;
 }

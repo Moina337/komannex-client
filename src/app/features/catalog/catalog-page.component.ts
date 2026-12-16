@@ -193,6 +193,6 @@ export class CatalogPageComponent {
   }
 
   protected trackAsSubject(track: Track): Subject {
-    return { id: track.id, name: track.name, icon: 'book' };
+    return { id: track.id, name: track.name, order: track.order, icon: 'book' };
   }
 }

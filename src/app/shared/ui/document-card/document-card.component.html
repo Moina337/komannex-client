@@ -9,14 +9,15 @@
       <h3>{{ doc().subject.name }}</h3>
       <p class="meta">
         <kx-badge>{{ doc().exam.name }}</kx-badge>
+        @if (doc().session === 'RATTRAPAGE') { <kx-badge tone="green">Rattrapage</kx-badge> }
         Session {{ doc().year }}
-        @if (doc().sizeBytes !== undefined) { <span>{{ formatSize(doc().sizeBytes) }}</span> }
+        @if (doc().sizeBytes !== undefined) { <span>{{ doc().sizeBytes | fileSize }}</span> }
       </p>
       <div class="actions">
         <a kxButton class="grow" [attr.href]="doc().fileUrl" target="_blank" rel="noopener"
-          [attr.aria-label]="'Consulter ' + doc().subject.name + ' ' + doc().exam.name + ' ' + doc().year">Consulter</a>
-        <a kxButton variant="secondary" icon class="dl" [attr.href]="doc().fileUrl" download
-          [attr.aria-label]="'Télécharger ' + doc().subject.name + ' ' + doc().exam.name + ' ' + doc().year"><kx-icon name="download" /></a>
+          [attr.aria-label]="'Consulter ' + doc().subject.name + ' ' + doc().exam.name + ' ' + doc().year + (doc().session === 'RATTRAPAGE' ? ' Rattrapage' : '')">Consulter</a>
+        <a kxButton variant="secondary" icon class="dl" [attr.href]="doc().downloadUrl"
+          [attr.aria-label]="'Télécharger ' + doc().subject.name + ' ' + doc().exam.name + ' ' + doc().year + (doc().session === 'RATTRAPAGE' ? ' Rattrapage' : '')"><kx-icon name="download" /></a>
       </div>
     </article>
   

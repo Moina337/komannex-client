@@ -13,6 +13,10 @@ function uniqueById<T extends { id: string }>(items: T[]): T[] {
   });
 }
 
+function compareByOrderAndName<T extends { order: number; name: string }>(left: T, right: T): number {
+  return left.order - right.order || left.name.localeCompare(right.name);
+}
+
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
   private readonly repository = inject(ExamRepository);
@@ -24,8 +28,22 @@ export class CatalogService {
   readonly state = signal<'loading' | 'success' | 'error' | 'empty'>('loading');
   readonly errorMessage = signal<string | null>(null);
 
-  readonly exams = computed(() => uniqueById(this.documents().map((document) => document.exam)));
-  readonly subjects = computed(() => uniqueById(this.documents().map((document) => document.subject)));
+  readonly exams = computed(() => uniqueById(this.documents().map((document) => document.exam))
+    .sort(compareByOrderAndName));
+  readonly subjects = computed(() => uniqueById(this.documents().map((document) => document.subject))
+    .sort(compareByOrderAndName));
+  readonly latestDocuments = computed(() => [...this.documents()]
+    .sort((left, right) => {
+      const leftAdded = Date.parse(left.addedAt);
+      const rightAdded = Date.parse(right.addedAt);
+      const addedAtDifference = (Number.isFinite(rightAdded) ? rightAdded : Number.NEGATIVE_INFINITY)
+        - (Number.isFinite(leftAdded) ? leftAdded : Number.NEGATIVE_INFINITY);
+      return addedAtDifference
+        || right.year - left.year
+        || left.exam.order - right.exam.order
+        || left.id.localeCompare(right.id);
+    })
+    .slice(0, 4));
   readonly subjectEntries = computed(() => {
     const seen = new Set<string>();
     return this.documents().flatMap((document): SubjectEntry[] => {
@@ -33,7 +51,10 @@ export class CatalogService {
       if (seen.has(key)) return [];
       seen.add(key);
       return [{ exam: document.exam, track: document.track, subject: document.subject }];
-    });
+    }).sort((left, right) =>
+      compareByOrderAndName(left.exam, right.exam)
+      || compareByOrderAndName(left.track ?? { id: '', name: '', order: 0 }, right.track ?? { id: '', name: '', order: 0 })
+      || compareByOrderAndName(left.subject, right.subject));
   });
   readonly recentChoice = computed(() => {
     const saved = this.recentState();
@@ -88,13 +109,15 @@ export class CatalogService {
     return uniqueById(this.documents()
       .filter((document): document is PdfDocument & { track: Track } =>
         document.exam.id === examId && document.track !== undefined)
-      .map((document) => document.track));
+      .map((document) => document.track))
+      .sort(compareByOrderAndName);
   }
 
   subjectsForExam(examId: string, trackId?: string): Subject[] {
     return uniqueById(this.documents()
       .filter((document) => document.exam.id === examId && document.track?.id === trackId)
-      .map((document) => document.subject));
+      .map((document) => document.subject))
+      .sort(compareByOrderAndName);
   }
 
   yearsForSubject(examId: string, subjectId: string, trackId?: string): number[] {

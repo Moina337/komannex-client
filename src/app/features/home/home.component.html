@@ -28,7 +28,9 @@
           <div class="kx-grid data-grid data-grid--docs">
             @for (d of latestDocuments(); track d.id) { <kx-document-card [doc]="d" /> }
           </div>
-          <p class="note">Exemples fictifs à titre d’illustration de la maquette.</p>
+          @if (showSampleNotice) {
+            <p class="note">Exemples fictifs à titre d’illustration de la maquette.</p>
+          }
         </div>
       </section>
 

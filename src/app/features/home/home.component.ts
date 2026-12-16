@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { STEPS } from '../../core/data/mock-data';
 import { CatalogService } from '../../core/services/catalog.service';
+import { environment } from '../../../environments/environment';
 import { DocumentCardComponent } from '../../shared/ui/document-card/document-card.component';
 import { ExamCardComponent } from '../../shared/ui/exam-card/exam-card.component';
 import { IconComponent } from '../../shared/ui/icon/icon.component';
@@ -21,9 +22,8 @@ import { HeroIllustrationComponent } from './hero-illustration.component';
 export class HomeComponent {
   protected readonly catalog = inject(CatalogService);
   protected readonly steps = STEPS;
-  protected readonly latestDocuments = computed(() => [...this.catalog.documents()]
-    .sort((a, b) => b.year - a.year)
-    .slice(0, 4));
+  protected readonly latestDocuments = this.catalog.latestDocuments;
+  protected readonly showSampleNotice = environment.showSampleNotice;
   private readonly router = inject(Router);
 
   constructor() {

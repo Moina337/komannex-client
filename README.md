@@ -16,31 +16,21 @@ npm run build
 
 - `src/app/core/models/` : contrat générique `Exam`, `Track`, `Subject` et `PdfDocument`.
 - `src/app/core/data/mock-data.ts` : catalogue local de démonstration ; les examens, séries, matières et années sont déduits des documents.
-- `src/app/core/repositories/` : repository mock actif et squelette du repository HTTP.
+- `src/app/core/repositories/` : repository API actif et repository mock sélectionnable par environnement.
 - `src/app/core/services/catalog.service.ts` : chargement unique, cache réactif, regroupements et état du catalogue.
 - `src/app/core/config/search-aliases.ts` : alias modifiables pour la recherche locale.
 - `src/app/shared/ui/` : composants réutilisables, dont `Breadcrumb`, `FilterChips` et `StateView`.
 - `src/app/features/` : accueil, recherche et page générique de navigation hiérarchique.
 
-## Ajouter des données locales
+## Données locales ou API
 
-Ajouter un objet dans `DOCUMENTS` dans `src/app/core/data/mock-data.ts`. Chaque document porte ses propres informations d’examen, de série facultative et de matière. Les cartes et les niveaux de navigation sont regroupés à partir de ces documents ; aucune liste d’examens ou de matières n’est maintenue séparément.
+L’API est utilisée par défaut. Pour activer les données de démonstration en développement, passer `useMockData` à `true` dans `src/environments/environment.development.ts`. L’avis sur les exemples s’active automatiquement avec ce réglage. Ajouter ou modifier les documents locaux dans `src/app/core/data/mock-data.ts`.
 
-Tous les documents du mock sont des exemples (`isSample: true`, `fileUrl: '#'`). Pour un PDF réel, fournir son URL dans `fileUrl`, indiquer éventuellement `sizeBytes`, puis mettre `isSample` à `false`.
-
-## Brancher l’API
-
-Le provider actif se trouve dans `src/app/app.config.ts` :
-
-```ts
-{ provide: ExamRepository, useClass: MockExamRepository }
-```
-
-Pour activer l’API, remplacer `MockExamRepository` par `ApiExamRepository`. Configurer la racine d’API dans `src/app/core/config/api.config.ts`. Le repository appelle `GET {API_BASE_URL}/documents`. L’URL et la sélection du repository sont les seuls points à adapter ; les composants utilisent `CatalogService`.
+Les URL de l’API sont définies par environnement : `http://localhost:8080/api` en développement et `https://api.example.com/api` comme placeholder de production. Remplacer le placeholder dans `src/environments/environment.ts` avant le déploiement. Le repository appelle `GET {apiBaseUrl}/documents`.
 
 ### Contrat JSON attendu
 
-La réponse est un tableau JSON de documents :
+La réponse est un tableau JSON de documents. `track`, `sizeBytes`, `description` et `icon` peuvent être absents :
 
 ```json
 [
@@ -50,26 +40,31 @@ La réponse est un tableau JSON de documents :
       "id": "bac",
       "name": "Baccalauréat",
       "description": "Sujets du baccalauréat",
-      "icon": "cap"
+      "icon": "cap",
+      "order": 2
     },
     "track": {
       "id": "d",
-      "name": "Série D"
+      "name": "Série D",
+      "order": 4
     },
     "subject": {
       "id": "svt",
       "name": "SVT",
-      "icon": "leaf"
+      "icon": "leaf",
+      "order": 6
     },
     "year": 2025,
-    "fileUrl": "https://example.test/documents/bac-d-svt-2025.pdf",
+    "session": "NORMALE",
+    "fileUrl": "https://example.test/files/bac-d-svt-2025.pdf",
+    "downloadUrl": "https://example.test/files/bac-d-svt-2025.pdf?download=true",
     "sizeBytes": 1258291,
-    "isSample": false
+    "addedAt": "2026-12-16T09:30:00Z"
   }
 ]
 ```
 
-`track`, `description`, `icon`, `sizeBytes` et `isSample` sont facultatifs selon les interfaces TypeScript. Pour un parcours sans série, omettre `track`. Le backend doit renvoyer les mêmes formes imbriquées pour chaque document.
+`session` vaut `NORMALE` ou `RATTRAPAGE`. Pour un parcours sans série, omettre `track`. Les identifiants sont des slugs ; chaque ordre est un nombre.
 
 ## Recherche
 
