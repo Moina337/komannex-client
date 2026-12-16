@@ -1,0 +1,15 @@
+@use 'mixins' as *;
+
+.kx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap);
+  padding: 0 20px; border-radius: var(--radius-btn); border: 1.5px solid transparent;
+  font: 600 16px/1 var(--font-text); cursor: pointer; text-decoration: none;
+  transition: transform .25s cubic-bezier(.34, 1.8, .64, 1), background-color .2s, border-color .2s;
+  @media (hover: hover) { &:hover { transform: translateY(-2px) scale(1.04); } }
+  &:active { transform: scale(.95); }
+
+  &--primary { background: var(--c-primary); color: #fff; box-shadow: 0 3px 0 var(--c-primary-hover); @include hover { background: var(--c-primary-hover); } }
+  &--secondary { background: transparent; color: var(--c-title); border-color: var(--c-border); @include hover { border-color: var(--c-title); } }
+  &--block { width: 100%; }
+  &--icon { width: var(--tap); padding: 0; }
+}

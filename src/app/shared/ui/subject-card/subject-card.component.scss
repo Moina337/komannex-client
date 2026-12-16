@@ -1,0 +1,7 @@
+
+    @use 'mixins' as *;
+    :host { display: block; }
+    .subj { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 116px; height: 100%; padding: 16px; font: 700 .95rem/1.25 var(--font-title); color: var(--c-title);
+      @include up(md) { flex-direction: row; align-items: center; min-height: 0; padding: 18px; font-size: 1rem; } }
+    .subj > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  

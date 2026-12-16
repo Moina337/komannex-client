@@ -1,0 +1,8 @@
+
+    <form class="search" role="search" (submit)="submit($event)">
+      <label class="sr" [for]="id">Rechercher un sujet</label>
+      <input [id]="id" type="search" name="q" autocomplete="off" enterkeyhint="search"
+        [placeholder]="placeholder()" [value]="value()" (input)="onInput($event)" />
+      <button kxButton type="submit">Rechercher</button>
+    </form>
+  

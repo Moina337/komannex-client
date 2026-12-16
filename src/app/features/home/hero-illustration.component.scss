@@ -1,0 +1,6 @@
+
+    :host { display: block; }
+    svg { width: 100%; height: auto; }
+    .float { animation: float 5s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+  

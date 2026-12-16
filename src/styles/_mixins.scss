@@ -1,0 +1,15 @@
+@use 'sass:map';
+$breakpoints: (sm: 640px, md: 720px, lg: 768px, xl: 960px);
+
+// Mobile-first : on écrit le style mobile, puis on enrichit avec up(...)
+@mixin up($key) { @media (min-width: map.get($breakpoints, $key)) { @content; } }
+
+// Effet de survol uniquement pour les appareils avec souris
+@mixin hover { @media (hover: hover) { &:hover { @content; } } }
+
+// Soulèvement des cartes (survol souris) + réaction à l'appui (tactile)
+@mixin lift {
+  transition: transform .25s ease, box-shadow .25s ease;
+  @media (hover: hover) { &:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); } }
+  &:active { transform: translateY(-2px) scale(.985); }
+}

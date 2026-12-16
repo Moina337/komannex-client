@@ -1,0 +1,12 @@
+
+    @use 'mixins' as *;
+    :host { display: block; }
+    .footer { background: var(--c-footer); color: #CBD5E1; padding: 40px 0 28px; }
+    .top { display: flex; flex-direction: column; gap: 28px; @include up(md) { flex-direction: row; justify-content: space-between; } }
+    img { height: 48px; width: auto; display: block; }
+    p { margin: 10px 0 0; }
+    nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; width: 100%; max-width: 420px; }
+    nav a { padding: 10px 0; }
+    nav a:hover { color: #fff; }
+    .copy { border-top: 1px solid #334155; margin-top: 28px; padding-top: 20px; font-size: .9rem; }
+  

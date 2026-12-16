@@ -1,0 +1,40 @@
+// Design tokens KOMANNEX
+:root {
+  --c-navy: #173D70;
+  --c-title: #173D70;
+  --c-primary: #20A477;
+  --c-primary-hover: #178560;
+  --c-text: #202936;
+  --c-bg: #FFFFFF;
+  --c-bg-alt: #F5F7FA;
+  --c-card: #FFFFFF;
+  --c-border: #E2E8F0;
+  --c-badge-navy-bg: rgba(23, 61, 112, .10);
+  --c-badge-green-bg: rgba(32, 164, 119, .15);
+  --c-badge-green: #178560;
+  --c-footer: #202936;
+  --shadow-sm: 0 2px 8px rgba(23, 61, 112, .06);
+  --shadow-lg: 0 12px 24px rgba(23, 61, 112, .10);
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-btn: 12px;
+  --tap: 44px;
+  --font-title: 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-text: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-title: #E6EEF9;
+    --c-text: #D5DCE6;
+    --c-bg: #0F1A2B;
+    --c-bg-alt: #14233A;
+    --c-card: #1A2B45;
+    --c-border: #2A3D5C;
+    --c-badge-navy-bg: rgba(230, 238, 249, .12);
+    --c-badge-green: #5EDBAE;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, .30);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, .40);
+  }
+}

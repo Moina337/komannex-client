@@ -1,0 +1,8 @@
+
+    <article class="kx-card exam">
+      <span class="kx-ico"><kx-icon [name]="exam().icon" /></span>
+      <h3>{{ exam().name }}</h3>
+      <p>{{ exam().description }}</p>
+      <a kxButton [routerLink]="['/', exam().id]" [attr.aria-label]="'Voir les sujets : ' + exam().name">Voir les sujets</a>
+    </article>
+  

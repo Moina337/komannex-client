@@ -1,0 +1,8 @@
+
+    @use 'mixins' as *;
+    :host { display: block; }
+    .exam { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px; height: 100%; @include up(md) { padding: 28px; gap: 14px; } }
+    h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    p { margin: 0; flex: 1; }
+    a { width: 100%; @include up(sm) { width: auto; } }
+  

@@ -1,0 +1,10 @@
+:host { display: block; min-width: 0; }
+.skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 14px; }
+.skeleton-card { display: grid; gap: 14px; min-height: 180px; padding: 18px; border: 1px solid var(--c-border); border-radius: var(--radius-lg); background: var(--c-card); }
+.skeleton-card span { display: block; height: 14px; border-radius: 99px; background: var(--c-bg-alt); animation: pulse 1.2s ease-in-out infinite alternate; }
+.skeleton-card span:first-child { width: 42%; height: 48px; border-radius: var(--radius-md); }
+.skeleton-card span:last-child { width: 65%; }
+.state-message { margin: 12px 0; }
+.state-message p { margin: 0 0 12px; }
+@keyframes pulse { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-card span { animation: none; } }

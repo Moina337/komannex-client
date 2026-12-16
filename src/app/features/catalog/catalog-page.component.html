@@ -1,0 +1,43 @@
+<section class="kx-section">
+  <div class="wrap">
+    <kx-state-view [state]="catalog.state()" [errorMessage]="catalog.errorMessage()"
+      emptyMessage="Aucun sujet pour le moment." (retry)="retry()">
+      @if (!validPath()) {
+        <h1>Introuvable</h1>
+        <p>Cette page n’existe pas ou aucun sujet n’y est disponible.</p>
+        <a routerLink="/">Retour à l’accueil</a>
+      } @else {
+        <kx-breadcrumb [items]="breadcrumbs()" />
+        <h1>{{ heading() }}</h1>
+        <div class="filters">
+          <kx-filter-chips label="Examens" [items]="examFilters()" />
+          @if (trackFilters().length) {
+            <kx-filter-chips label="Séries" [items]="trackFilters()" />
+          }
+          @if (subjectFilters().length) {
+            <kx-filter-chips label="Matières" [items]="subjectFilters()" />
+          }
+        </div>
+        @if (selectedSubject()) {
+          <kx-filter-chips label="Années" [items]="yearFilters()" />
+          <p class="count" aria-live="polite">{{ documents().length }} sujet(s) trouvé(s)</p>
+          <kx-state-view [state]="documentsState()" emptyMessage="Aucun sujet pour le moment.">
+            <div class="kx-grid data-grid">
+              @for (document of documents(); track document.id) {
+                <kx-document-card [doc]="document" />
+              }
+            </div>
+          </kx-state-view>
+        } @else {
+          <kx-state-view [state]="choicesState()" emptyMessage="Aucun sujet pour le moment.">
+            <div class="kx-grid data-grid data-grid--subjects">
+              @for (choice of choices(); track choice.id) {
+                <kx-subject-card [subject]="choice.subject" [route]="choice.route" />
+              }
+            </div>
+          </kx-state-view>
+        }
+      }
+    </kx-state-view>
+  </div>
+</section>

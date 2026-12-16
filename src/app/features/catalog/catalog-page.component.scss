@@ -1,0 +1,9 @@
+@use 'mixins' as *;
+
+:host { display: block; }
+.filters { margin-bottom: 20px; }
+.count { margin: 8px 0 24px; opacity: .8; }
+.data-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.data-grid--subjects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+.data-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.data-grid--subjects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }

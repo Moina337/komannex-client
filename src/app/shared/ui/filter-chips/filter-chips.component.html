@@ -1,0 +1,11 @@
+<nav class="filter-group" [attr.aria-label]="label()">
+  <span class="filter-label">{{ label() }}</span>
+  <div class="chips">
+    @for (item of items(); track item.label) {
+      <a [routerLink]="item.route" [queryParams]="item.queryParams"
+        [class.selected]="item.selected" [attr.aria-current]="item.selected ? 'page' : null">
+        {{ item.label }}
+      </a>
+    }
+  </div>
+</nav>

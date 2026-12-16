@@ -1,0 +1,78 @@
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="chip">100 % gratuit · sans compte</span>
+          <h1>Tous tes sujets d’examens au même endroit.</h1>
+          <p class="lead">Retrouve facilement les anciens sujets d’examens aux Comores. Consulte-les en ligne ou télécharge-les gratuitement.</p>
+          <kx-search-bar (searched)="search($event)" />
+        </div>
+        <kx-hero-illustration class="illu" />
+      </div>
+    </section>
+
+    <kx-state-view [state]="catalog.state()" [errorMessage]="catalog.errorMessage()"
+      emptyMessage="Aucun sujet pour le moment." (retry)="catalog.retry()">
+      <section id="examens" class="kx-section kx-section--alt">
+        <div class="wrap">
+          <h2 class="kx-h2">Explore les examens</h2>
+          <div class="kx-grid data-grid data-grid--cards">
+            @for (e of catalog.exams(); track e.id) { <kx-exam-card [exam]="e" /> }
+          </div>
+        </div>
+      </section>
+
+      <section id="derniers" class="kx-section">
+        <div class="wrap">
+          <h2 class="kx-h2">Les derniers sujets ajoutés</h2>
+          <div class="kx-grid data-grid data-grid--docs">
+            @for (d of latestDocuments(); track d.id) { <kx-document-card [doc]="d" /> }
+          </div>
+          <p class="note">Exemples fictifs à titre d’illustration de la maquette.</p>
+        </div>
+      </section>
+
+      <section class="kx-section kx-section--alt">
+        <div class="wrap">
+          <h2 class="kx-h2">Trouve ta matière</h2>
+          <div class="kx-grid data-grid data-grid--subjects">
+            @for (s of catalog.subjectEntries(); track s.exam.id + ':' + s.track?.id + ':' + s.subject.id) {
+              <kx-subject-card [subject]="s.subject" [route]="s.track ? ['/', s.exam.id, s.track.id, s.subject.id] : ['/', s.exam.id, s.subject.id]" />
+            }
+          </div>
+        </div>
+      </section>
+    </kx-state-view>
+
+    @if (catalog.recentChoice(); as recent) {
+      <section class="kx-section resume">
+        <div class="wrap">
+          <a [routerLink]="recent.route">Continuer avec {{ recent.label }}</a>
+        </div>
+      </section>
+    }
+
+    <section class="kx-section">
+      <div class="wrap">
+        <h2 class="kx-h2">Comment ça marche ?</h2>
+        <ol class="kx-grid kx-grid--steps steps">
+          @for (s of steps; track s.title; let i = $index) {
+            <li class="kx-card step">
+              <span class="num" aria-hidden="true">0{{ i + 1 }}</span>
+              <span class="kx-ico step-ico"><kx-icon [name]="s.icon" /></span>
+              <strong>{{ s.title }}</strong>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="apropos" class="kx-section kx-section--alt">
+      <div class="wrap">
+        <div class="about">
+          <h2>Les annales à portée de main.</h2>
+          <p>KOMANNEX facilite l’accès aux anciens sujets des examens nationaux comoriens. Notre objectif est de rendre les ressources scolaires plus accessibles à tous les élèves.</p>
+        </div>
+      </div>
+    </section>
+  

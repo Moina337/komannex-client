@@ -1,0 +1,18 @@
+@if (state() === 'loading') {
+  <div class="skeleton-grid" role="status" aria-label="Chargement du catalogue">
+    @for (placeholder of placeholders; track placeholder) {
+      <div class="skeleton-card" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    }
+  </div>
+} @else if (state() === 'error') {
+  <div class="state-message" role="alert">
+    <p>{{ errorMessage() || 'Impossible de charger le catalogue.' }}</p>
+    <button kxButton type="button" (click)="retry.emit()">Réessayer</button>
+  </div>
+} @else if (state() === 'empty') {
+  <p class="state-message" role="status">{{ emptyMessage() }}</p>
+} @else {
+  <ng-content />
+}

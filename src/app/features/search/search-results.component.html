@@ -1,0 +1,16 @@
+<section class="kx-section">
+  <div class="wrap">
+    <h1>Rechercher un sujet</h1>
+    <kx-search-bar [initialValue]="q() ?? ''"
+      (valueChange)="query.set($event)" (searched)="onSearch($event)" />
+    <kx-state-view [state]="viewState()" [errorMessage]="catalog.errorMessage()"
+      emptyMessage="Aucun sujet pour le moment." (retry)="catalog.retry()">
+      <p class="count" aria-live="polite">{{ results().length }} sujet(s) trouvé(s)</p>
+      <div class="kx-grid data-grid">
+        @for (document of results(); track document.id) {
+          <kx-document-card [doc]="document" />
+        }
+      </div>
+    </kx-state-view>
+  </div>
+</section>
