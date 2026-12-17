@@ -1,10 +1,11 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Routes } from '@angular/router';
 import { AdminApiService } from './core/admin-api.service';
+import { AdminAuthStateStore } from './core/admin-auth-state.service';
 import { AdminAuthService } from './core/admin-auth.service';
 import { adminGuard } from './core/admin.guard';
-import { adminAuthInterceptor } from '../core/interceptors/admin-auth.interceptor';
-import { AdminNoticeService } from '../core/services/admin-notice.service';
+import { adminAuthInterceptor } from './core/admin-auth.interceptor';
+import { AdminNoticeService } from './core/admin-notice.service';
 import { AdminLayoutComponent } from './layout/admin-layout.component';
 
 export const ADMIN_ROUTES: Routes = [
@@ -16,6 +17,7 @@ export const ADMIN_ROUTES: Routes = [
       provideHttpClient(withInterceptors([adminAuthInterceptor])),
       AdminApiService,
       AdminAuthService,
+      AdminAuthStateStore,
       AdminNoticeService,
     ],
     children: [

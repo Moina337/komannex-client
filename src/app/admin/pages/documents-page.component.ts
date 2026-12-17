@@ -1,16 +1,16 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal, viewChild } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnInit, ViewChild, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { AdminApiService } from '../core/admin-api.service';
 import { AdminDocument } from '../core/admin.models';
 import { ConfirmDialogComponent } from '../shared/confirm-dialog.component';
+import { AdminDatePipe } from '../shared/admin-date.pipe';
 import { validatePdfFile } from '../shared/pdf-file-validation';
 import { BadgeComponent } from '../../shared/ui/badge/badge.component';
 import { ButtonDirective } from '../../shared/ui/button/button.directive';
 import { FileSizePipe } from '../../shared/pipes/file-size.pipe';
-import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { AdminIconComponent } from '../shared/admin-icon.component';
 import { StateViewComponent } from '../../shared/ui/state-view/state-view.component';
 import { CatalogState } from '../../core/models/models';
 
@@ -42,7 +42,7 @@ function searchKey(value: string): string {
 @Component({
   selector: 'kx-documents-page',
   imports: [
-    BadgeComponent, ButtonDirective, ConfirmDialogComponent, DatePipe, FileSizePipe, IconComponent, RouterLink,
+    AdminDatePipe, BadgeComponent, ButtonDirective, ConfirmDialogComponent, FileSizePipe, AdminIconComponent, RouterLink,
     StateViewComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,7 +52,7 @@ function searchKey(value: string): string {
 export class DocumentsPageComponent implements OnInit {
   private readonly api = inject(AdminApiService);
   private readonly route = inject(ActivatedRoute);
-  private readonly dialog = viewChild(ConfirmDialogComponent);
+  @ViewChild(ConfirmDialogComponent) private dialog?: ConfirmDialogComponent;
 
   protected readonly documents = signal<AdminDocument[]>([]);
   protected readonly state = signal<CatalogState>('loading');
@@ -132,7 +132,7 @@ export class DocumentsPageComponent implements OnInit {
     this.pendingDocument.set(document);
     this.pendingAction.set('delete');
     this.selectedFile.set(null);
-    this.dialog()?.open();
+    this.dialog?.open();
   }
 
   protected onReplacementSelected(event: Event, document: AdminDocument): void {
@@ -148,7 +148,7 @@ export class DocumentsPageComponent implements OnInit {
       this.pendingDocument.set(document);
       this.pendingAction.set('replace');
       this.selectedFile.set(file);
-      this.dialog()?.open();
+      this.dialog?.open();
     });
   }
 

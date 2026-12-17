@@ -86,4 +86,5 @@ export class ConfirmDialogComponent {
       first.focus();
     }
   }
+
 }

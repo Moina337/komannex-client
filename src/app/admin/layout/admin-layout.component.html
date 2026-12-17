@@ -7,7 +7,7 @@
         <a class="site-link" routerLink="/">Voir le site</a>
         @if (auth.state() === 'connecté') {
           <button type="button" class="logout" (click)="logout()">
-            <kx-icon name="logout" />
+            <kx-admin-icon name="logout" />
             <span class="logout-label">Déconnexion</span>
           </button>
         }

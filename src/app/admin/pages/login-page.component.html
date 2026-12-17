@@ -20,7 +20,7 @@
         <button type="button" class="toggle-password" (click)="visiblePassword.set(!visiblePassword())"
           [attr.aria-label]="visiblePassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
           [disabled]="submitting() || auth.state() === 'inconnu'">
-          <kx-icon [name]="visiblePassword() ? 'eyeOff' : 'eye'" />
+          <kx-admin-icon [name]="visiblePassword() ? 'eyeOff' : 'eye'" />
         </button>
       </div>
       @if (errorMessage()) {

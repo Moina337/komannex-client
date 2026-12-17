@@ -2,8 +2,8 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
-import { AdminAuthStateStore } from '../services/admin-auth-state.service';
-import { AdminNoticeService } from '../services/admin-notice.service';
+import { AdminAuthStateStore } from './admin-auth-state.service';
+import { AdminNoticeService } from './admin-notice.service';
 
 export const adminAuthInterceptor: HttpInterceptorFn = (request, next) => {
   const path = request.url.split('?')[0];

@@ -69,7 +69,7 @@
             (change)="selectFile($event)" [disabled]="uploading()"
             [attr.aria-describedby]="(fileError() || fieldError('file')) ? 'file-error' : null">
           <label class="file-picker" for="pdf">
-            <kx-icon name="upload" />
+            <kx-admin-icon name="upload" />
             <span>{{ file() ? 'Choisir un autre fichier' : 'Choisir un fichier PDF' }}</span>
           </label>
           @if (file()) {
@@ -94,7 +94,7 @@
           <button kxButton type="button" variant="secondary" class="cancel" (click)="cancelUpload()">Annuler l’envoi</button>
         } @else {
           <button kxButton type="submit" class="submit">
-            <kx-icon name="plus" /> Créer le brouillon
+            <kx-admin-icon name="plus" /> Créer le brouillon
           </button>
         }
       </form>

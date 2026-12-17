@@ -2,8 +2,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, finalize, map, of, shareReplay, tap } from 'rxjs';
 import { API_BASE_URL } from '../../core/config/api.config';
-import { AdminAuthStateStore, AdminAuthState } from '../../core/services/admin-auth-state.service';
-import { AdminNoticeService } from '../../core/services/admin-notice.service';
+import { AdminAuthStateStore, AdminAuthState } from './admin-auth-state.service';
+import { AdminNoticeService } from './admin-notice.service';
 import { LoginRequest } from './admin.models';
 
 function usernameFrom(value: unknown): string | null {
@@ -12,7 +12,7 @@ function usernameFrom(value: unknown): string | null {
   return typeof username === 'string' && username.trim() ? username : null;
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class AdminAuthService {
   private readonly http = inject(HttpClient);
   private readonly authState = inject(AdminAuthStateStore);

@@ -5,11 +5,11 @@ import { AdminAuthService } from '../core/admin-auth.service';
 import { LoginRequest, ProblemDetail } from '../core/admin.models';
 import { environment } from '../../../environments/environment';
 import { ButtonDirective } from '../../shared/ui/button/button.directive';
-import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { AdminIconComponent } from '../shared/admin-icon.component';
 
 @Component({
   selector: 'kx-login-page',
-  imports: [ButtonDirective, IconComponent],
+  imports: [ButtonDirective, AdminIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.scss',

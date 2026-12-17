@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 
 export type AdminAuthState = 'inconnu' | 'anonyme' | 'connecté';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class AdminAuthStateStore {
   readonly state = signal<AdminAuthState>('inconnu');
   readonly username = signal<string | null>(null);

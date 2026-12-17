@@ -10,7 +10,7 @@ import {
 import { validatePdfFile } from '../shared/pdf-file-validation';
 import { ButtonDirective } from '../../shared/ui/button/button.directive';
 import { FileSizePipe } from '../../shared/pipes/file-size.pipe';
-import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { AdminIconComponent } from '../shared/admin-icon.component';
 import { StateViewComponent } from '../../shared/ui/state-view/state-view.component';
 import { CatalogState } from '../../core/models/models';
 
@@ -30,7 +30,7 @@ function problemMessage(error: unknown): string {
 
 @Component({
   selector: 'kx-new-document-page',
-  imports: [ButtonDirective, FileSizePipe, IconComponent, RouterLink, StateViewComponent],
+  imports: [ButtonDirective, FileSizePipe, AdminIconComponent, RouterLink, StateViewComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './new-document-page.component.html',
   styleUrl: './new-document-page.component.scss',

@@ -5,7 +5,7 @@
       <h1 id="documents-title">Documents</h1>
     </div>
     <a kxButton class="add-desktop" routerLink="/admin/documents/nouveau">
-      <kx-icon name="plus" /> Ajouter un sujet
+      <kx-admin-icon name="plus" /> Ajouter un sujet
     </a>
   </div>
 
@@ -42,11 +42,11 @@
                 <div><dt>Année</dt><dd>{{ document.year }}</dd></div>
                 <div><dt>Session</dt><dd>{{ document.session === 'NORMALE' ? 'Normale' : 'Rattrapage' }}</dd></div>
                 <div><dt>Taille</dt><dd>{{ document.sizeBytes | fileSize }}</dd></div>
-                <div><dt>Ajouté le</dt><dd>{{ document.createdAt | date:'dd/MM/yyyy' }}</dd></div>
+                <div><dt>Ajouté le</dt><dd>{{ document.createdAt | adminDate }}</dd></div>
               </dl>
               <div class="actions">
                 <a class="action-link" [href]="document.previewPath" target="_blank" rel="noopener">
-                  <kx-icon name="eye" /> Aperçu
+                  <kx-admin-icon name="eye" /> Aperçu
                 </a>
                 @if (document.published && document.fileUrl) {
                   <a class="action-link" [href]="document.fileUrl" target="_blank" rel="noopener">Voir sur le site</a>
@@ -56,11 +56,11 @@
                 } @else {
                   <button type="button" class="action-link" [disabled]="busyId() !== null" (click)="startPublish(document)">Publier</button>
                   <button type="button" class="action-link delete" [disabled]="busyId() !== null" (click)="startDelete(document)">
-                    <kx-icon name="trash" /> Supprimer
+                    <kx-admin-icon name="trash" /> Supprimer
                   </button>
                 }
                 <label class="action-link file-action" [class.disabled]="busyId() !== null">
-                  <kx-icon name="upload" /> Remplacer le PDF
+                  <kx-admin-icon name="upload" /> Remplacer le PDF
                   <input type="file" accept="application/pdf" [disabled]="busyId() !== null"
                     (change)="onReplacementSelected($event, document)" [attr.aria-label]="'Remplacer le PDF de ' + document.subject.name">
                 </label>
@@ -83,7 +83,7 @@
                   <td>{{ document.session === 'NORMALE' ? 'Normale' : 'Rattrapage' }}</td>
                   <td><kx-badge [tone]="document.published ? 'green' : 'navy'">{{ document.published ? 'Publié' : 'Brouillon' }}</kx-badge></td>
                   <td>{{ document.sizeBytes | fileSize }}</td>
-                  <td>{{ document.createdAt | date:'dd/MM/yyyy' }}</td>
+                  <td>{{ document.createdAt | adminDate }}</td>
                   <td>
                     <div class="table-actions">
                       <a class="action-link" [href]="document.previewPath" target="_blank" rel="noopener">Aperçu</a>
@@ -114,7 +114,7 @@
   </kx-state-view>
 
   <a kxButton class="add-mobile" routerLink="/admin/documents/nouveau" aria-label="Ajouter un sujet">
-    <kx-icon name="plus" /> Ajouter un sujet
+    <kx-admin-icon name="plus" /> Ajouter un sujet
   </a>
 
   <kx-confirm-dialog [title]="confirmTitle()" [message]="confirmMessage()"

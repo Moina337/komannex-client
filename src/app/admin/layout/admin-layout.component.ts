@@ -3,13 +3,13 @@ import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { AdminAuthService } from '../core/admin-auth.service';
-import { AdminNoticeService } from '../../core/services/admin-notice.service';
+import { AdminNoticeService } from '../core/admin-notice.service';
 import { environment } from '../../../environments/environment';
-import { IconComponent } from '../../shared/ui/icon/icon.component';
+import { AdminIconComponent } from '../shared/admin-icon.component';
 
 @Component({
   selector: 'kx-admin-layout',
-  imports: [IconComponent, RouterLink, RouterOutlet],
+  imports: [AdminIconComponent, RouterLink, RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.scss',
